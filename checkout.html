@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Coorg Coffee Co.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: var(--clr-white);
+        }
+        .checkout-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        @media (min-width: 1024px) {
+            .checkout-container {
+                flex-direction: row;
+            }
+        }
+        .checkout-main {
+            flex: 1;
+            padding: var(--sp-8) var(--sp-4);
+        }
+        @media (min-width: 1024px) {
+            .checkout-main {
+                padding: var(--sp-12) var(--sp-16);
+                border-right: 1px solid var(--clr-gray-200);
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+            }
+        }
+        .main-content {
+            width: 100%;
+            max-width: 600px;
+        }
+        .checkout-sidebar {
+            flex: 1;
+            background-color: #faf9f6; /* Light beige from reference */
+            padding: var(--sp-8) var(--sp-4);
+            border-top: 1px solid var(--clr-gray-200);
+        }
+        @media (min-width: 1024px) {
+            .checkout-sidebar {
+                padding: var(--sp-12) var(--sp-16);
+                border-top: none;
+            }
+        }
+        .sidebar-content {
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .checkout-logo {
+            font-family: var(--font-secondary);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--clr-green-900);
+            text-decoration: none;
+            display: block;
+            margin-bottom: var(--sp-8);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: var(--sp-4);
+        }
+        .section-title {
+            font-family: var(--font-primary);
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--clr-gray-900);
+        }
+        .login-link {
+            font-size: 0.9rem;
+            color: var(--clr-gray-600);
+            text-decoration: underline;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .form-row > * {
+            flex: 1;
+        }
+        .floating-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--clr-gray-300);
+            border-radius: 4px;
+            font-family: var(--font-primary);
+            font-size: 0.95rem;
+            transition: border-color var(--transition-fast);
+            margin-bottom: 1rem;
+        }
+        .floating-input:focus {
+            outline: none;
+            border-color: var(--clr-green-600);
+            box-shadow: 0 0 0 1px var(--clr-green-600);
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--clr-green-600);
+        }
+        .checkbox-group label {
+            font-size: 0.9rem;
+            color: var(--clr-gray-700);
+        }
+
+        /* Payment Boxes */
+        .payment-box-group {
+            border: 1px solid var(--clr-gray-300);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        .payment-box {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: var(--clr-white);
+            cursor: pointer;
+            border-bottom: 1px solid var(--clr-gray-300);
+        }
+        .payment-box:last-child {
+            border-bottom: none;
+        }
+        .payment-box.active {
+            background: #f4f6f8; /* very light gray */
+            border-color: var(--clr-green-600);
+        }
+        .payment-box input[type="radio"] {
+            margin-right: 1rem;
+            accent-color: var(--clr-green-600);
+        }
+        .payment-box-content {
+            flex-grow: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .payment-title {
+            font-weight: 500;
+            color: var(--clr-gray-900);
+        }
+        .payment-icons {
+            display: flex;
+            gap: 4px;
+        }
+        .payment-icons img {
+            height: 24px;
+            border: 1px solid var(--clr-gray-200);
+            border-radius: 2px;
+            background: white;
+            padding: 2px;
+        }
+        .payment-details {
+            padding: 1.5rem;
+            background: #f4f6f8;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--clr-gray-600);
+            border-bottom: 1px solid var(--clr-gray-300);
+            display: none;
+        }
+        .payment-box.active + .payment-details {
+            display: block;
+        }
+
+        .btn-pay {
+            width: 100%;
+            background-color: #0F172A;
+            color: white;
+            padding: 1.2rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            margin-top: 1rem;
+        }
+        .btn-pay:hover {
+            opacity: 0.9;
+        }
+        .footer-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: var(--clr-green-600);
+        }
+        .footer-links a {
+            color: inherit;
+        }
+
+        /* Sidebar Items */
+        .summary-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .item-image-wrapper {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            background: white;
+            border: 1px solid var(--clr-gray-200);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .item-image-wrapper img {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+        .item-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: rgba(114, 114, 114, 0.9);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 500;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .item-info {
+            flex-grow: 1;
+        }
+        .item-title {
+            font-weight: 500;
+            color: var(--clr-gray-900);
+        }
+        .item-variant {
+            font-size: 0.8rem;
+            color: var(--clr-gray-500);
+            margin-top: 4px;
+        }
+        .item-price {
+            font-weight: 500;
+            color: var(--clr-gray-900);
+        }
+
+        /* Discount Row */
+        .discount-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--clr-gray-200);
+        }
+        .discount-row input {
+            flex-grow: 1;
+            margin-bottom: 0;
+            background: white;
+        }
+        .btn-apply {
+            background-color: var(--clr-gray-200);
+            color: var(--clr-gray-600);
+            border: 1px solid var(--clr-gray-300);
+            padding: 0 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: not-allowed; /* Dummy button */
+        }
+
+        /* Totals */
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--clr-gray-700);
+        }
+        .totals-row.final {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--clr-gray-900);
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--clr-gray-200);
+            align-items: center;
+        }
+        .currency {
+            font-size: 0.85rem;
+            color: var(--clr-gray-500);
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="checkout-container">
+        <!-- Left Column: Forms & Payment -->
+        <div class="checkout-main">
+            <div class="main-content">
+                <a href="index.html" class="checkout-logo">Coorg Coffee Co.</a>
+
+                <form id="checkout-form">
+                    <!-- Contact -->
+                    <div class="section-header">
+                        <h2 class="section-title">Contact</h2>
+                        <a href="#" class="login-link">Sign in</a>
+                    </div>
+                    <input type="email" class="floating-input" placeholder="Email" required>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="news" checked>
+                        <label for="news">Email me with news and offers</label>
+                    </div>
+
+                    <!-- Delivery -->
+                    <div class="section-header">
+                        <h2 class="section-title">Delivery</h2>
+                    </div>
+                    <select class="floating-input">
+                        <option>India</option>
+                    </select>
+                    <div class="form-row">
+                        <input type="text" class="floating-input" placeholder="First name" required>
+                        <input type="text" class="floating-input" placeholder="Last name" required>
+                    </div>
+                    <input type="text" class="floating-input" placeholder="Company (optional)">
+                    <input type="text" class="floating-input" placeholder="Address" required>
+                    <input type="text" class="floating-input" placeholder="Apartment, suite, etc. (optional)">
+                    <div class="form-row" style="gap: 0.5rem">
+                        <input type="text" class="floating-input" placeholder="City" style="flex: 2" required>
+                        <select class="floating-input" style="flex: 2">
+                            <option>Karnataka</option>
+                            <option>Maharashtra</option>
+                            <option>Delhi</option>
+                        </select>
+                        <input type="text" class="floating-input" placeholder="PIN code" style="flex: 1.5" required>
+                    </div>
+                    <input type="tel" class="floating-input" placeholder="Phone" required pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="save-info">
+                        <label for="save-info">Save this information for next time</label>
+                    </div>
+
+                    <!-- Payment -->
+                    <div class="section-header">
+                        <h2 class="section-title">Payment</h2>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--clr-gray-500); margin-bottom: 1rem;">All transactions are secure and encrypted.</p>
+                    
+                    <div class="payment-box-group">
+                        <!-- Razorpay -->
+                        <label class="payment-box active" id="label-razorpay">
+                            <input type="radio" name="payment_method" value="razorpay" checked>
+                            <div class="payment-box-content">
+                                <span class="payment-title">Razorpay Secure (UPI, Cards, Int'l Cards, Wallets)</span>
+                                <div class="payment-icons">
+                                    <span style="font-weight:bold; font-size:10px; border:1px solid #ddd; padding: 2px 4px; border-radius:2px; color:#333;">UPI</span>
+                                    <span style="font-weight:bold; font-size:10px; border:1px solid #ddd; padding: 2px 4px; border-radius:2px; color:#1a1f71;">VISA</span>
+                                </div>
+                            </div>
+                        </label>
+                        <div class="payment-details">
+                            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1" style="margin-bottom:1rem;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <p>You'll be redirected to Razorpay Secure to complete your purchase.</p>
+                        </div>
+
+                        <!-- CRED Pay -->
+                        <label class="payment-box" id="label-cred">
+                            <input type="radio" name="payment_method" value="cred">
+                            <div class="payment-box-content">
+                                <span class="payment-title">CRED Pay - earn rewards on UPI, Cards, Pay Later</span>
+                                <div class="payment-icons">
+                                    <span style="font-weight:bold; font-size:10px; border:1px solid #ddd; padding: 2px 4px; border-radius:2px; color:#333;">UPI</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Billing Address -->
+                    <div class="section-header">
+                        <h2 class="section-title">Billing address</h2>
+                    </div>
+                    <div class="payment-box-group">
+                        <label class="payment-box active">
+                            <input type="radio" name="billing_address" checked>
+                            <span class="payment-title">Same as shipping address</span>
+                        </label>
+                        <label class="payment-box">
+                            <input type="radio" name="billing_address">
+                            <span class="payment-title">Use a different billing address</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-pay" id="btn-pay">Pay now</button>
+                    <div id="pay-error" style="color:#E24B4A; font-size:0.9rem; margin-top:0.75rem; display:none; text-align:center;"></div>
+                </form>
+
+                <div class="footer-links">
+                    <a href="#">Refund policy</a>
+                    <a href="#">Shipping</a>
+                    <a href="#">Privacy policy</a>
+                    <a href="#">Terms of service</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Summary -->
+        <div class="checkout-sidebar">
+            <div class="sidebar-content">
+                <div id="checkout-items-container">
+                    <!-- Items rendered by checkout.js -->
+                </div>
+
+                <div class="discount-row">
+                    <input type="text" class="floating-input" placeholder="Discount code or gift card">
+                    <button class="btn-apply">Apply</button>
+                </div>
+
+                <div class="totals-row">
+                    <span>Subtotal</span>
+                    <span id="checkout-subtotal">₹0.00</span>
+                </div>
+                <div class="totals-row">
+                    <span>Shipping</span>
+                    <span style="color: var(--clr-gray-500); font-size: 0.85rem;">Enter shipping address</span>
+                </div>
+                <div class="totals-row final">
+                    <span>Total</span>
+                    <div>
+                        <span class="currency">INR</span>
+                        <span id="checkout-total">₹0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Logic -->
+    <script>
+    // ── BUG FIX 7: Empty cart guard ──────────────────────────────────────────
+    // Redirect immediately if someone lands on /checkout.html with no items.
+    // This prevents the "Processing…" spinner firing on an empty cart.
+    (function() {
+        const cart = JSON.parse(localStorage.getItem('coorg_cart')) || [];
+        if (cart.length === 0) {
+            window.location.href = 'index.html?empty=1';
+        }
+    })();
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const cart = JSON.parse(localStorage.getItem('coorg_cart')) || [];
+        const container = document.getElementById('checkout-items-container');
+        const subtotalEl = document.getElementById('checkout-subtotal');
+        const totalEl = document.getElementById('checkout-total');
+        const form = document.getElementById('checkout-form');
+        const btnPay = document.getElementById('btn-pay');
+        const payError = document.getElementById('pay-error');
+
+        // Render order summary items
+        let subtotal = 0;
+        cart.forEach(item => {
+            // ── BUG FIX (already present in cart.js, mirrored here) ───────────
+            const price = parseFloat(item.price.toString().replace(/[₹,]/g, ''));
+            subtotal += price * item.quantity;
+
+            const div = document.createElement('div');
+            div.className = 'summary-item';
+            // Use textContent for safe DOM insertion, not innerHTML
+            const imgWrapper = document.createElement('div');
+            imgWrapper.className = 'item-image-wrapper';
+            const img = document.createElement('img');
+            img.src = item.image;
+            img.alt = item.name;
+            const badge = document.createElement('span');
+            badge.className = 'item-badge';
+            badge.textContent = item.quantity;
+            imgWrapper.appendChild(img);
+            imgWrapper.appendChild(badge);
+
+            const infoDiv = document.createElement('div');
+            infoDiv.className = 'item-info';
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'item-title';
+            titleDiv.textContent = item.name;
+            const variantDiv = document.createElement('div');
+            variantDiv.className = 'item-variant';
+            variantDiv.textContent = item.details || '';
+            infoDiv.appendChild(titleDiv);
+            infoDiv.appendChild(variantDiv);
+
+            const priceDiv = document.createElement('div');
+            priceDiv.className = 'item-price';
+            priceDiv.textContent = '₹' + (price * item.quantity).toLocaleString('en-IN') + '.00';
+
+            div.appendChild(imgWrapper);
+            div.appendChild(infoDiv);
+            div.appendChild(priceDiv);
+            container.appendChild(div);
+        });
+
+        const formatted = '₹' + subtotal.toLocaleString('en-IN') + '.00';
+        if (subtotalEl) subtotalEl.textContent = formatted;
+        if (totalEl) totalEl.textContent = formatted;
+
+        // Payment method toggle styling
+        document.querySelectorAll('.payment-box').forEach(box => {
+            box.addEventListener('change', () => {
+                document.querySelectorAll('.payment-box').forEach(b => b.classList.remove('active'));
+                box.classList.add('active');
+            });
+        });
+
+        // ── BUG FIX 8: try/catch on checkout submit ───────────────────────────
+        // Previously, any error during cart clear or redirect would leave the
+        // button stuck on "Processing..." with no way to recover.
+        if (form) {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                payError.style.display = 'none';
+                btnPay.textContent = 'Processing...';
+                btnPay.disabled = true;
+
+                try {
+                    // Simulate Razorpay order creation (replace with real API call)
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                    localStorage.removeItem('coorg_cart');
+                    alert('Order placed successfully! You will receive a confirmation shortly.');
+                    window.location.href = 'index.html';
+                } catch (err) {
+                    // ── Graceful failure: re-enable button and show error message ──
+                    btnPay.textContent = 'Pay now';
+                    btnPay.disabled = false;
+                    payError.textContent = 'Payment failed. Please try again or contact support.';
+                    payError.style.display = 'block';
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>

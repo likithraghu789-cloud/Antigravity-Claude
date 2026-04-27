@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Checkout - Coorg Coffee Co.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #f8fafc; /* Very light slate background */
+        }
+        .sub-checkout-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        @media (min-width: 1024px) {
+            .sub-checkout-container {
+                flex-direction: row;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: var(--sp-8) var(--sp-4);
+                gap: var(--sp-12);
+            }
+        }
+        
+        .sub-col {
+            flex: 1;
+            background: var(--clr-white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            padding: var(--sp-8);
+            margin-bottom: var(--sp-4);
+        }
+        @media (min-width: 1024px) {
+            .sub-col {
+                margin-bottom: 0;
+            }
+        }
+
+        .section-title {
+            font-family: var(--font-primary);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--clr-gray-900);
+            margin-bottom: var(--sp-6);
+        }
+
+        /* Left Column: Summary */
+        .sub-item-header {
+            display: flex;
+            gap: var(--sp-4);
+            margin-bottom: var(--sp-8);
+        }
+        .sub-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 4px;
+        }
+        .sub-item-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .sub-item-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--clr-gray-900);
+        }
+        .sub-item-plan {
+            color: #d97706; /* Amber color for emphasis */
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .sub-item-cycle {
+            color: var(--clr-gray-500);
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+
+        .variant-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--clr-gray-700);
+            margin-bottom: 8px;
+            display: block;
+        }
+        .variant-select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--clr-gray-300);
+            border-radius: 4px;
+            font-family: var(--font-primary);
+            font-size: 0.95rem;
+            background-color: var(--clr-white);
+            margin-bottom: var(--sp-8);
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem top 50%;
+            background-size: 0.65rem auto;
+        }
+
+        .info-box {
+            border: 1px solid var(--clr-gray-800);
+            border-radius: 8px;
+            padding: var(--sp-6);
+            margin-bottom: var(--sp-8);
+        }
+        .info-box h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--clr-gray-900);
+            margin-bottom: 4px;
+        }
+        .info-box p {
+            font-size: 0.9rem;
+            color: var(--clr-gray-600);
+            line-height: 1.5;
+            margin-bottom: var(--sp-4);
+        }
+        .info-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--clr-gray-600);
+        }
+        .price-row.final {
+            margin-top: var(--sp-6);
+            padding-top: var(--sp-6);
+            border-top: 1px dashed var(--clr-gray-300);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--clr-gray-900);
+            align-items: center;
+        }
+
+        /* Right Column: Forms */
+        .form-floating-label {
+            position: relative;
+            margin-bottom: var(--sp-4);
+        }
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--clr-gray-300);
+            border-radius: 4px;
+            font-family: var(--font-primary);
+            font-size: 0.95rem;
+            transition: border-color var(--transition-fast);
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--clr-gray-900);
+        }
+        
+        .login-box {
+            border: 1px solid var(--clr-gray-800);
+            border-radius: 4px;
+            padding: var(--sp-4);
+            margin-bottom: var(--sp-8);
+        }
+        .login-box h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .login-box p {
+            font-size: 0.85rem;
+            color: var(--clr-gray-600);
+            margin-bottom: var(--sp-3);
+        }
+        .login-box a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--clr-gray-900);
+            text-decoration: underline;
+        }
+
+        .form-row {
+            display: flex;
+            gap: var(--sp-4);
+            margin-bottom: var(--sp-4);
+        }
+        .form-row > * {
+            flex: 1;
+        }
+
+        .btn-subscribe-final {
+            width: 100%;
+            background-color: #000;
+            color: white;
+            padding: 1.2rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            margin-top: var(--sp-6);
+        }
+        .btn-subscribe-final:hover {
+            opacity: 0.9;
+        }
+
+        /* Header logic */
+        .simple-header {
+            text-align: center;
+            padding: var(--sp-6);
+            background: white;
+            border-bottom: 1px solid var(--clr-gray-200);
+        }
+        .simple-header a {
+            font-family: var(--font-secondary);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--clr-green-900);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="simple-header">
+        <a href="index.html">Coorg Coffee Co.</a>
+    </header>
+
+    <div class="sub-checkout-container">
+        <!-- Left: Subscription Summary -->
+        <div class="sub-col">
+            <h2 class="section-title">Subscription Summary</h2>
+            
+            <div class="sub-item-header">
+                <img src="" alt="Product" class="sub-item-img" id="sub-img">
+                <div class="sub-item-info">
+                    <div class="sub-item-title" id="sub-title">Product Name</div>
+                    <div class="sub-item-plan" id="sub-plan">You are subscribing to...</div>
+                    <div class="sub-item-cycle" id="sub-cycle">Ordered every...</div>
+                </div>
+            </div>
+
+            <label class="variant-label">Select Variant</label>
+            <select class="variant-select" id="variant-select">
+                <!-- Populated via JS -->
+            </select>
+
+            <div class="info-box">
+                <h4>Subscribe once and enjoy 10% off on all future orders.</h4>
+                <p>Automatic deliveries at your chosen interval. Easy to manage, cancel anytime.</p>
+                <h4>How to subscribe</h4>
+                <p>Enable a UPI mandate or Card mandate to automate payments for recurring orders.</p>
+            </div>
+
+            <div class="price-row">
+                <span>Plan Price:</span>
+                <span id="plan-price">₹0.00</span>
+            </div>
+            <div class="price-row">
+                <span>Shipping:</span>
+                <span>FREE</span>
+            </div>
+            <div class="price-row final">
+                <span>Subscription Total:</span>
+                <span id="sub-total">₹0.00</span>
+            </div>
+        </div>
+
+        <!-- Right: Checkout Details -->
+        <div class="sub-col">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-6);">
+                <h2 class="section-title" style="margin-bottom: 0;">Checkout Details</h2>
+                <a href="index.html" style="font-size: 1.5rem; color: var(--clr-gray-500); text-decoration: none;">&times;</a>
+            </div>
+
+            <div class="form-floating-label">
+                <input type="email" class="form-input" placeholder="Email" required>
+            </div>
+
+            <div class="login-box">
+                <h4>Login to use saved addresses</h4>
+                <p>Sign in to your account to quickly select from your saved delivery addresses and enjoy a faster checkout experience.</p>
+                <a href="#">Login</a>
+            </div>
+
+            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: var(--sp-4);">Shipping Information</h3>
+            <div class="form-row">
+                <input type="text" class="form-input" placeholder="First Name" required>
+                <input type="text" class="form-input" placeholder="Last Name" required>
+            </div>
+            <div class="form-floating-label">
+                <input type="text" class="form-input" placeholder="Address Line 1" required>
+            </div>
+            <div class="form-floating-label">
+                <input type="text" class="form-input" placeholder="Address Line 2 (Optional)">
+            </div>
+            <div class="form-row">
+                <input type="text" class="form-input" placeholder="Country" value="India" required>
+                <input type="text" class="form-input" placeholder="State/Province" required>
+            </div>
+            <div class="form-row">
+                <input type="text" class="form-input" placeholder="City" required>
+                <input type="text" class="form-input" placeholder="PIN/Postal Code" required>
+            </div>
+
+            <button class="btn-subscribe-final" id="btn-final-subscribe">Setup Mandate & Subscribe</button>
+        </div>
+    </div>
+
+    <!-- Script for Logic -->
+    <script src="data.js"></script>
+    <script src="subscription-checkout.js"></script>
+</body>
+</html>
